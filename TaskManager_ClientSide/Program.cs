@@ -39,6 +39,8 @@ class Program
                 Console.WriteLine(Command.Kill + "<process_name>");
                 Console.ReadKey();
                 Console.Clear();
+                
+                continue;
             }
 
             var input = str.Split(' ');
@@ -53,12 +55,23 @@ class Program
                     processList.ForEach(p=> {Console.WriteLine($"\t{p}");});
                     break;
                 case Command.Run:
+                    if (input.Length < 2)
+                    {
+                        Console.WriteLine("\nError. Missing argument");
+                        continue;
+                    }
+                    
                     command = new() { Text = input[0], Param = input[1] };
                     bw.Write(JsonSerializer.Serialize(command));
                     response = br.ReadString();
                     Console.WriteLine(response);
                     break;
                 case Command.Kill:
+                    if (input.Length < 2)
+                    {
+                        Console.WriteLine("\nError. Missing argument");
+                        continue;
+                    }
                     command = new() { Text = input[0], Param = input[1] };
                     bw.Write(JsonSerializer.Serialize(command));
                     response = br.ReadString();
