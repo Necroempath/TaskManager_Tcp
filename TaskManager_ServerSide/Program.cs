@@ -39,6 +39,7 @@ class Program
                         try
                         {
                             Process.Start(command.Param!);
+                            bw.Write($"Command {command.Param} has been started.");
                         }
                         catch
                         {
